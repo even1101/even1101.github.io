@@ -6,5 +6,5 @@
     "REPO": "even1101/game-rankings",
     "ALLOW_ORIGIN": "https://even1101.github.io"
   }
-  // GITHUB_TOKEN is a Secret set in the Cloudflare dashboard. Never put it in this file.
+  // GITHUB_TOKEN is a Secret set in the Cloudflare dashboard. Never put it in this file. 
 }

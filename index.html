@@ -133,13 +133,18 @@
       border-color: var(--accent);
     }
     .game-thumb {
-      height: 160px;
-      background: linear-gradient(135deg, #1e3a8a, #312e81);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 48px;
+      aspect-ratio: 2 / 1;
+      background: linear-gradient(135deg, #991b1b, #b45309);
+      overflow: hidden;
     }
+    .game-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .game-card:hover .game-thumb img { transform: scale(1.04); }
     .game-info {
       padding: 20px;
       flex: 1;
@@ -264,7 +269,12 @@
 
       <!-- 卡片 1：壽司大逃亡 3D 遊戲 -->
       <article class="game-card">
-        <div class="game-thumb" style="background: linear-gradient(135deg, #991b1b, #b45309);">🍣</div>
+        <a class="game-thumb" href="/sushi-stealth/" tabindex="-1">
+          <picture>
+            <source srcset="images/sushi-stealth-cover.webp" type="image/webp">
+            <img src="images/sushi-stealth-cover.jpg" width="1200" height="600" loading="lazy" data-alt="sushiAlt" alt="壽司在餐桌上被巨大的筷子鎖定，地上亮起紅色預警圈">
+          </picture>
+        </a>
         <div class="game-info">
           <span class="game-tag" data-i="sushiTag">3D 潛行</span>
           <h3 data-i="sushiTitle">壽司大逃亡 | Sushi Stealth</h3>
@@ -324,6 +334,7 @@
         sushiTitle: '壽司大逃亡 | Sushi Stealth',
         sushiDesc: '扮演各式壽司，在餐桌上躲避客人的筷子和手。躲進杯子、鑽到衛生紙下、推動其他壽司當擋箭牌，撐過 60 秒衝上輸送帶逃脫！',
         play: '立即遊玩',
+        sushiAlt: '壽司在餐桌上被巨大的筷子鎖定，地上亮起紅色預警圈',
         adLabel: '廣告',
         aboutTitle: '關於本平台',
         about1: '<strong>Game for 2D &amp; 3D</strong> 是一個專注於輕量化網頁遊戲的獨立開發平台。所有遊戲皆採用標準 HTML5、JavaScript 與 WebGL 技術打造，無需安裝任何外掛或應用程式即可在主流瀏覽器上流暢運行。',
@@ -344,6 +355,7 @@
         sushiTitle: 'Sushi Stealth',
         sushiDesc: 'Play as a piece of sushi dodging the diners’ chopsticks and hands. Hide in cups, slip under tissues, push other sushi in the way, and survive 60 seconds to escape on the conveyor belt!',
         play: 'Play Now',
+        sushiAlt: 'A piece of salmon sushi on a restaurant table, targeted by giant chopsticks above a red warning ring',
         adLabel: 'Advertisement',
         aboutTitle: 'About Game for 2D & 3D',
         about1: '<strong>Game for 2D &amp; 3D</strong> is an independent studio focused on lightweight browser games. Every game is built with standard HTML5, JavaScript and WebGL, and runs smoothly in modern browsers with no plug-ins or apps to install.',
@@ -364,6 +376,7 @@
         sushiTitle: '寿司大脱走 | Sushi Stealth',
         sushiDesc: '寿司になって、客の箸や手から逃げよう。コップに隠れ、ティッシュの下にもぐり、他の寿司を押して盾にして、60秒生き延びたらレーンに乗って脱出！',
         play: '今すぐ遊ぶ',
+        sushiAlt: 'テーブルの上のサーモン寿司を巨大な箸が狙い、赤い警告の円が光っている',
         adLabel: '広告',
         aboutTitle: 'Game for 2D & 3D について',
         about1: '<strong>Game for 2D &amp; 3D</strong> は軽量なブラウザゲームに特化した個人開発のプラットフォームです。すべてのゲームは標準の HTML5・JavaScript・WebGL で作られており、プラグインやアプリをインストールせずに主要ブラウザで快適に動作します。',
@@ -384,6 +397,7 @@
         sushiTitle: '초밥 대탈출 | Sushi Stealth',
         sushiDesc: '초밥이 되어 손님들의 젓가락과 손을 피하세요. 컵에 숨고, 티슈 아래로 숨어들고, 다른 초밥을 밀어 방패로 삼아 60초를 버티면 레일을 타고 탈출!',
         play: '지금 플레이',
+        sushiAlt: '식탁 위 연어 초밥을 거대한 젓가락이 노리고, 바닥에 빨간 경고 원이 켜져 있다',
         adLabel: '광고',
         aboutTitle: 'Game for 2D & 3D 소개',
         about1: '<strong>Game for 2D &amp; 3D</strong>는 가벼운 웹 게임에 집중하는 독립 개발 플랫폼입니다. 모든 게임은 표준 HTML5, JavaScript, WebGL로 만들어져 플러그인이나 앱 설치 없이 주요 브라우저에서 부드럽게 실행됩니다.',
@@ -418,6 +432,7 @@
         if (el.dataset.i === 'about1') el.innerHTML = v; // contains <strong>, fixed text only
         else el.textContent = v;
       });
+      document.querySelectorAll('[data-alt]').forEach(el => { el.alt = t[el.dataset.alt] || el.alt; });
       document.querySelectorAll('.lang-switch button').forEach(b => {
         b.setAttribute('aria-pressed', b.dataset.l === lang);
       });

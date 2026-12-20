@@ -1,0 +1,26 @@
+{
+  "name": "even1101.github.io",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "node",
+  "forwardPorts": [8080, 8787],
+  "portsAttributes": {
+    "8080": { "label": "Site preview (npm run preview)", "onAutoForward": "openBrowser" },
+    "8787": { "label": "Worker (npm run worker:dev)" }
+  },
+  "postCreateCommand": "node scripts/build.mjs",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "github.vscode-github-actions",
+        "redhat.vscode-yaml",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        "streetsidesoftware.code-spell-checker"
+      ],
+      "settings": {
+        "files.eol": "\n",
+        "editor.formatOnSave": false
+      }
+    }
+  }
+}

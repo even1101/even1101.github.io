@@ -1,0 +1,51 @@
+# Build site/ + games.json into dist/, check it, and publish it to GitHub Pages.
+# If any check fails, nothing is published and the live site stays as it was.
+name: Build and deploy site
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'workers/**'      # Worker changes are deployed by Cloudflare, not here
+      - '.devcontainer/**'
+      - '**.md'
+  pull_request:           # checks only, never deploys
+  workflow_dispatch:      # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Build and check
+        run: node scripts/build.mjs
+      - uses: actions/configure-pages@v6
+        if: github.event_name != 'pull_request'
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

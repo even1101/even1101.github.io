@@ -1,0 +1,14 @@
+{
+  "name": "even1101-github-io",
+  "private": true,
+  "type": "module",
+  "description": "Game for 2D & 3D — site source, build script and Cloudflare Workers",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs",
+    "worker:dev": "cd workers/sushi-relay && wrangler dev",
+    "worker:deploy": "cd workers/sushi-relay && wrangler deploy"
+  }
+}

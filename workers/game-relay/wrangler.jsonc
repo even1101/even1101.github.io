@@ -3,7 +3,7 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "vars": {
-    "REPO": "even1101/even1101.github.io",
+    "REPO": "even1101/game-rankings",
     "ALLOW_ORIGIN": "https://even1101.github.io"
   }
   // GITHUB_TOKEN is a Secret set in the Cloudflare dashboard. Never put it in this file.

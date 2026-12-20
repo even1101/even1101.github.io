@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Game for 2D & 3D | 免費網頁遊戲平台</title>
   <meta name="description" content="Game for 2D & 3D - 免費 HTML5 與 WebGL 網頁小遊戲合集，支援電腦與手機免下載即點即玩。">
-  
-  <!-- 未來申請 Google AdSense 通過審核時，把官方提供的 <script> 貼在這裡 -->
+
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-8400003832443533">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8400003832443533" crossorigin="anonymous"></script>
 
   <style>
     :root {
@@ -20,7 +22,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", sans-serif;
       background-color: var(--bg-color);
       color: var(--text-main);
       line-height: 1.6;
@@ -31,7 +33,7 @@
     header {
       background: rgba(15, 23, 42, 0.9);
       border-bottom: 1px solid #334155;
-      padding: 16px 24px;
+      padding: 12px 24px;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -40,6 +42,8 @@
       max-width: 1100px;
       margin: 0 auto;
       display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       justify-content: space-between;
       align-items: center;
     }
@@ -50,15 +54,38 @@
       text-decoration: none;
       letter-spacing: 0.5px;
     }
-    .coin-badge {
-      background: rgba(251, 191, 36, 0.15);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
+    .nav-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
     }
+    /* language switcher */
+    .lang-switch {
+      display: flex;
+      gap: 4px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-switch button {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      border: 0;
+      border-radius: 999px;
+      padding: 6px 12px;
+      min-height: 36px;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .lang-switch button[aria-pressed="true"] {
+      background: var(--accent);
+      color: #0f172a;
+    }
+    .lang-switch button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     main {
       max-width: 1100px;
       width: 100%;
@@ -88,9 +115,9 @@
     }
     .game-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
       gap: 24px;
-      margin-bottom: 56px;
+      margin-bottom: 40px;
     }
     .game-card {
       background: var(--card-bg);
@@ -159,6 +186,21 @@
       color: #64748b;
       pointer-events: none;
     }
+    /* display ad slots (hidden until AD_SLOT is filled in) */
+    .ad-box {
+      margin: 0 0 40px;
+      text-align: center;
+      min-height: 100px;
+      overflow: hidden;
+    }
+    .ad-box[hidden] { display: none; }
+    .ad-label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-align: left;
+    }
     .about-box {
       background: var(--card-bg);
       border: 1px solid #334155;
@@ -198,87 +240,212 @@
   <header>
     <div class="nav-container">
       <a href="index.html" class="logo">🎮 Game for 2D &amp; 3D</a>
-      <div class="coin-badge">🪙 我的金幣：<span id="header-coins">0</span></div>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-l="zh">繁中</button>
+          <button type="button" data-l="en">EN</button>
+          <button type="button" data-l="ja">日本語</button>
+          <button type="button" data-l="ko">한국어</button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main>
     <!-- 主視覺介紹 -->
     <section class="hero">
-      <h1>Welcome to Game for 2D &amp; 3D</h1>
-      <p>
-        免費網頁版 2D 與 3D 休閒小遊戲合集！支援電腦與手機瀏覽器，免下載、免註冊，點擊即玩。<br>
-        Free browser-based 2D &amp; 3D HTML5 mini-games. Play instantly on desktop or mobile with zero downloads.
-      </p>
+      <h1 data-i="heroTitle">歡迎來到 Game for 2D &amp; 3D</h1>
+      <p data-i="heroText">免費網頁版 2D 與 3D 休閒小遊戲合集！支援電腦與手機瀏覽器，免下載、免註冊，點擊即玩。</p>
     </section>
 
     <!-- 遊戲列表區 -->
-    <h2 class="section-title">精選遊戲 / Featured Games</h2>
+    <h2 class="section-title" data-i="featured">精選遊戲</h2>
     <div class="game-grid">
-      
-      <!-- 卡片 1：連向你的 game-for-2d-3d 專案 -->
-      <article class="game-card">
-        <div class="game-thumb">🕹️</div>
-        <div class="game-info">
-          <span class="game-tag">2D &amp; 3D Hub</span>
-          <h3>2D &amp; 3D 遊戲實驗室</h3>
-          <p>收錄多款原創 2D 街機與 3D WebGL 互動小遊戲，支援鍵盤與手機觸控操作，挑戰最高分紀錄！</p>
-          <!-- 連到你同帳號下的另一個 Repo 網址 -->
-          <a href="/game-for-2d-3d/" class="play-btn">立即遊玩 / Play Now</a>
-        </div>
-      </article>
 
-      <!-- 卡片 2：預留給未來的第二款遊戲 -->
+      <!-- 卡片 1：壽司大逃亡 3D 遊戲 -->
       <article class="game-card">
-        <div class="game-thumb" style="background: linear-gradient(135deg, #065f46, #047857);">🚀</div>
+        <div class="game-thumb" style="background: linear-gradient(135deg, #991b1b, #b45309);">🍣</div>
         <div class="game-info">
-          <span class="game-tag">3D Action</span>
-          <h3>3D 極速閃避 (開發中)</h3>
-          <p>在立體賽道中穿梭並閃避障礙物，收集能量方塊解鎖全新外觀造型。</p>
-          <a href="#" class="play-btn disabled">即將推出 / Coming Soon</a>
-        </div>
-      </article>
-
-      <!-- 卡片 3：預留給未來的第三款遊戲 -->
-      <article class="game-card">
-        <div class="game-thumb" style="background: linear-gradient(135deg, #7c2d12, #9a3412);">🧩</div>
-        <div class="game-info">
-          <span class="game-tag">2D Puzzle</span>
-          <h3>方塊解謎挑戰 (開發中)</h3>
-          <p>輕鬆動腦的 2D 益智解謎小遊戲，適合碎片時間隨時隨地來一局。</p>
-          <a href="#" class="play-btn disabled">即將推出 / Coming Soon</a>
+          <span class="game-tag" data-i="sushiTag">3D 潛行</span>
+          <h3 data-i="sushiTitle">壽司大逃亡 | Sushi Stealth</h3>
+          <p data-i="sushiDesc">扮演各式壽司，在餐桌上躲避客人的筷子和手。躲進杯子、鑽到衛生紙下、推動其他壽司當擋箭牌，撐過 60 秒衝上輸送帶逃脫！</p>
+          <a href="/sushi-stealth/" class="play-btn" data-i="play">立即遊玩</a>
         </div>
       </article>
 
     </div>
 
+    <!-- 廣告區 1：遊戲列表下方 -->
+    <div class="ad-box" id="ad-1" hidden>
+      <span class="ad-label" data-i="adLabel">廣告</span>
+    </div>
+
     <!-- 網站介紹區塊（提供實質文字內容給搜尋引擎與廣告審核） -->
     <section class="about-box">
-      <h2>關於本平台 / About Game for 2D &amp; 3D</h2>
-      <p>
-        <strong>Game for 2D &amp; 3D</strong> 是一個專注於輕量化網頁遊戲的獨立開發平台。所有遊戲皆採用標準 HTML5、JavaScript 與 WebGL 技術打造，無需安裝任何外掛或應用程式即可在主流瀏覽器上流暢運行。
-      </p>
-      <p>
-        玩家的所有遊戲進度與金幣獎勵皆安全儲存於本機瀏覽器中（Local Storage）。我們會持續更新更多有趣的 2D 與 3D 休閒作品，歡迎將本網站加入書籤隨時回來遊玩！
-      </p>
+      <h2 data-i="aboutTitle">關於本平台</h2>
+      <p data-i="about1"><strong>Game for 2D &amp; 3D</strong> 是一個專注於輕量化網頁遊戲的獨立開發平台。所有遊戲皆採用標準 HTML5、JavaScript 與 WebGL 技術打造，無需安裝任何外掛或應用程式即可在主流瀏覽器上流暢運行。</p>
+      <p data-i="about2">玩家的所有遊戲進度皆安全儲存於本機瀏覽器中（Local Storage）。我們會持續更新更多有趣的 2D 與 3D 休閒作品，歡迎將本網站加入書籤隨時回來遊玩！</p>
     </section>
+
+    <!-- 廣告區 2：頁尾上方 -->
+    <div class="ad-box" id="ad-2" hidden>
+      <span class="ad-label" data-i="adLabel">廣告</span>
+    </div>
   </main>
 
-  <!-- 頁尾（已更新你的 GitHub 與聯絡信箱） -->
+  <!-- 頁尾 -->
   <footer>
-    <p>&copy; 2026 Game for 2D &amp; 3D (even1101). All rights reserved.</p>
+    <p>&copy; 2026 Game for 2D &amp; 3D (even1101). <span data-i="rights">保留所有權利。</span></p>
     <p style="margin-top: 8px;">
-      <a href="index.html">首頁 / Home</a> |
-      <a href="privacy.html">隱私權政策 / Privacy Policy</a> |
+      <a href="index.html" data-i="home">首頁</a> |
+      <a href="privacy.html" data-i="privacy">隱私權政策</a> |
       <a href="https://github.com/even1101" target="_blank" rel="noopener noreferrer">GitHub</a> |
-      <a href="mailto:even1101u@gmail.com">聯絡我們 / Contact</a>
+      <a href="mailto:even1101u@gmail.com" data-i="contact">聯絡我們</a>
     </p>
   </footer>
 
   <script>
-    // 讀取玩家存在瀏覽器的金幣數量並顯示在右上角
-    const savedCoins = localStorage.getItem('player_coins') || '0';
-    document.getElementById('header-coins').textContent = savedCoins;
+    // ===== 設定 =====
+    // 到 AdSense → 廣告 → 依廣告單元 → 多媒體廣告，建立後把 data-ad-slot 的數字填在這裡。
+    // 沒填的話，廣告區會保持隱藏。
+    const AD_CLIENT = 'ca-pub-8400003832443533';
+    const AD_SLOT = '';
+
+    // ===== 多語系 =====
+    const TEXT = {
+      zh: {
+        htmlLang: 'zh-Hant',
+        title: 'Game for 2D & 3D | 免費網頁遊戲平台',
+        desc: 'Game for 2D & 3D - 免費 HTML5 與 WebGL 網頁小遊戲合集，支援電腦與手機免下載即點即玩。',
+        heroTitle: '歡迎來到 Game for 2D & 3D',
+        heroText: '免費網頁版 2D 與 3D 休閒小遊戲合集！支援電腦與手機瀏覽器，免下載、免註冊，點擊即玩。',
+        featured: '精選遊戲',
+        sushiTag: '3D 潛行',
+        sushiTitle: '壽司大逃亡 | Sushi Stealth',
+        sushiDesc: '扮演各式壽司，在餐桌上躲避客人的筷子和手。躲進杯子、鑽到衛生紙下、推動其他壽司當擋箭牌，撐過 60 秒衝上輸送帶逃脫！',
+        play: '立即遊玩',
+        adLabel: '廣告',
+        aboutTitle: '關於本平台',
+        about1: '<strong>Game for 2D &amp; 3D</strong> 是一個專注於輕量化網頁遊戲的獨立開發平台。所有遊戲皆採用標準 HTML5、JavaScript 與 WebGL 技術打造，無需安裝任何外掛或應用程式即可在主流瀏覽器上流暢運行。',
+        about2: '玩家的所有遊戲進度皆安全儲存於本機瀏覽器中（Local Storage）。我們會持續更新更多有趣的 2D 與 3D 休閒作品，歡迎將本網站加入書籤隨時回來遊玩！',
+        rights: '保留所有權利。',
+        home: '首頁',
+        privacy: '隱私權政策',
+        contact: '聯絡我們'
+      },
+      en: {
+        htmlLang: 'en',
+        title: 'Game for 2D & 3D | Free Browser Games',
+        desc: 'Game for 2D & 3D - free HTML5 and WebGL browser mini-games. Play instantly on desktop or mobile, no download needed.',
+        heroTitle: 'Welcome to Game for 2D & 3D',
+        heroText: 'Free browser-based 2D & 3D HTML5 mini-games. Play instantly on desktop or mobile, with no downloads and no sign-up.',
+        featured: 'Featured Games',
+        sushiTag: '3D Stealth',
+        sushiTitle: 'Sushi Stealth',
+        sushiDesc: 'Play as a piece of sushi dodging the diners’ chopsticks and hands. Hide in cups, slip under tissues, push other sushi in the way, and survive 60 seconds to escape on the conveyor belt!',
+        play: 'Play Now',
+        adLabel: 'Advertisement',
+        aboutTitle: 'About Game for 2D & 3D',
+        about1: '<strong>Game for 2D &amp; 3D</strong> is an independent studio focused on lightweight browser games. Every game is built with standard HTML5, JavaScript and WebGL, and runs smoothly in modern browsers with no plug-ins or apps to install.',
+        about2: 'Your game progress is stored only in your own browser (Local Storage). We keep adding new 2D and 3D casual games, so bookmark the site and come back to play anytime!',
+        rights: 'All rights reserved.',
+        home: 'Home',
+        privacy: 'Privacy Policy',
+        contact: 'Contact'
+      },
+      ja: {
+        htmlLang: 'ja',
+        title: 'Game for 2D & 3D | 無料ブラウザゲーム',
+        desc: 'Game for 2D & 3D - 無料の HTML5・WebGL ブラウザミニゲーム集。パソコンでもスマホでもダウンロード不要ですぐ遊べます。',
+        heroTitle: 'Game for 2D & 3D へようこそ',
+        heroText: '無料で遊べる 2D・3D のブラウザ向けミニゲーム集。パソコンでもスマホでも、ダウンロードも登録も不要でクリックするだけ。',
+        featured: 'おすすめゲーム',
+        sushiTag: '3D ステルス',
+        sushiTitle: '寿司大脱走 | Sushi Stealth',
+        sushiDesc: '寿司になって、客の箸や手から逃げよう。コップに隠れ、ティッシュの下にもぐり、他の寿司を押して盾にして、60秒生き延びたらレーンに乗って脱出！',
+        play: '今すぐ遊ぶ',
+        adLabel: '広告',
+        aboutTitle: 'Game for 2D & 3D について',
+        about1: '<strong>Game for 2D &amp; 3D</strong> は軽量なブラウザゲームに特化した個人開発のプラットフォームです。すべてのゲームは標準の HTML5・JavaScript・WebGL で作られており、プラグインやアプリをインストールせずに主要ブラウザで快適に動作します。',
+        about2: 'ゲームの進行状況はお使いのブラウザ内（Local Storage）だけに保存されます。新しい 2D・3D カジュアルゲームを順次追加していきますので、ぜひブックマークしてまた遊びに来てください！',
+        rights: 'All rights reserved.',
+        home: 'ホーム',
+        privacy: 'プライバシーポリシー',
+        contact: 'お問い合わせ'
+      },
+      ko: {
+        htmlLang: 'ko',
+        title: 'Game for 2D & 3D | 무료 웹 게임',
+        desc: 'Game for 2D & 3D - 무료 HTML5·WebGL 브라우저 미니게임 모음. PC와 모바일에서 다운로드 없이 바로 플레이하세요.',
+        heroTitle: 'Game for 2D & 3D에 오신 것을 환영합니다',
+        heroText: '무료로 즐기는 2D·3D 브라우저 미니게임 모음! PC와 모바일 브라우저에서 다운로드나 가입 없이 클릭 한 번으로 플레이하세요.',
+        featured: '추천 게임',
+        sushiTag: '3D 잠입',
+        sushiTitle: '초밥 대탈출 | Sushi Stealth',
+        sushiDesc: '초밥이 되어 손님들의 젓가락과 손을 피하세요. 컵에 숨고, 티슈 아래로 숨어들고, 다른 초밥을 밀어 방패로 삼아 60초를 버티면 레일을 타고 탈출!',
+        play: '지금 플레이',
+        adLabel: '광고',
+        aboutTitle: 'Game for 2D & 3D 소개',
+        about1: '<strong>Game for 2D &amp; 3D</strong>는 가벼운 웹 게임에 집중하는 독립 개발 플랫폼입니다. 모든 게임은 표준 HTML5, JavaScript, WebGL로 만들어져 플러그인이나 앱 설치 없이 주요 브라우저에서 부드럽게 실행됩니다.',
+        about2: '게임 진행 상황은 사용자의 브라우저(Local Storage)에만 저장됩니다. 새로운 2D·3D 캐주얼 게임을 계속 추가할 예정이니 즐겨찾기해 두고 언제든 다시 찾아와 주세요!',
+        rights: 'All rights reserved.',
+        home: '홈',
+        privacy: '개인정보처리방침',
+        contact: '문의하기'
+      }
+    };
+
+    function pickLang() {
+      try {
+        const saved = localStorage.getItem('site_lang');
+        if (TEXT[saved]) return saved;
+      } catch (e) {}
+      const n = (navigator.language || '').toLowerCase();
+      if (n.startsWith('ja')) return 'ja';
+      if (n.startsWith('ko')) return 'ko';
+      if (n.startsWith('zh')) return 'zh';
+      return 'en';
+    }
+
+    function setLang(lang) {
+      const t = TEXT[lang];
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.title;
+      document.querySelector('meta[name="description"]').setAttribute('content', t.desc);
+      document.querySelectorAll('[data-i]').forEach(el => {
+        const v = t[el.dataset.i];
+        if (v === undefined) return;
+        if (el.dataset.i === 'about1') el.innerHTML = v; // contains <strong>, fixed text only
+        else el.textContent = v;
+      });
+      document.querySelectorAll('.lang-switch button').forEach(b => {
+        b.setAttribute('aria-pressed', b.dataset.l === lang);
+      });
+      try { localStorage.setItem('site_lang', lang); } catch (e) {}
+    }
+
+    document.querySelector('.lang-switch').addEventListener('click', e => {
+      const b = e.target.closest('button[data-l]');
+      if (b) setLang(b.dataset.l);
+    });
+    setLang(pickLang());
+
+    // ===== AdSense 多媒體廣告 =====
+    if (AD_SLOT) {
+      ['ad-1', 'ad-2'].forEach(id => {
+        const box = document.getElementById(id);
+        box.hidden = false;
+        const ins = document.createElement('ins');
+        ins.className = 'adsbygoogle';
+        ins.style.display = 'block';
+        ins.setAttribute('data-ad-client', AD_CLIENT);
+        ins.setAttribute('data-ad-slot', AD_SLOT);
+        ins.setAttribute('data-ad-format', 'auto');
+        ins.setAttribute('data-full-width-responsive', 'true');
+        box.appendChild(ins);
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+      });
+    }
   </script>
 </body>
 </html>

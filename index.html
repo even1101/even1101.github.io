@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game for 2D & 3D | 免費網頁遊戲平台</title>
+  <meta name="description" content="Game for 2D & 3D - 免費 HTML5 與 WebGL 網頁小遊戲合集，支援電腦與手機免下載即點即玩。">
+  
+  <!-- 未來申請 Google AdSense 通過審核時，把官方提供的 <script> 貼在這裡 -->
+
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --gold: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid #334155;
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+    .coin-badge {
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    main {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 20px;
+      flex: 1;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .hero h1 {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-size: 22px;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+    }
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+    .game-card {
+      background: var(--card-bg);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    .game-thumb {
+      height: 160px;
+      background: linear-gradient(135deg, #1e3a8a, #312e81);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+    .game-info {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .game-tag {
+      display: inline-block;
+      font-size: 12px;
+      background: #334155;
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+    .game-info h3 {
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+    .game-info p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+    .play-btn {
+      display: block;
+      text-align: center;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .play-btn:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+    .play-btn.disabled {
+      background: #334155;
+      color: #64748b;
+      pointer-events: none;
+    }
+    .about-box {
+      background: var(--card-bg);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 40px;
+    }
+    .about-box h2 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+    .about-box p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    footer {
+      border-top: 1px solid #334155;
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">🎮 Game for 2D &amp; 3D</a>
+      <div class="coin-badge">🪙 我的金幣：<span id="header-coins">0</span></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 主視覺介紹 -->
+    <section class="hero">
+      <h1>Welcome to Game for 2D &amp; 3D</h1>
+      <p>
+        免費網頁版 2D 與 3D 休閒小遊戲合集！支援電腦與手機瀏覽器，免下載、免註冊，點擊即玩。<br>
+        Free browser-based 2D &amp; 3D HTML5 mini-games. Play instantly on desktop or mobile with zero downloads.
+      </p>
+    </section>
+
+    <!-- 遊戲列表區 -->
+    <h2 class="section-title">精選遊戲 / Featured Games</h2>
+    <div class="game-grid">
+      
+      <!-- 卡片 1：連向你的 game-for-2d-3d 專案 -->
+      <article class="game-card">
+        <div class="game-thumb">🕹️</div>
+        <div class="game-info">
+          <span class="game-tag">2D &amp; 3D Hub</span>
+          <h3>2D &amp; 3D 遊戲實驗室</h3>
+          <p>收錄多款原創 2D 街機與 3D WebGL 互動小遊戲，支援鍵盤與手機觸控操作，挑戰最高分紀錄！</p>
+          <!-- 連到你同帳號下的另一個 Repo 網址 -->
+          <a href="/game-for-2d-3d/" class="play-btn">立即遊玩 / Play Now</a>
+        </div>
+      </article>
+
+      <!-- 卡片 2：預留給未來的第二款遊戲 -->
+      <article class="game-card">
+        <div class="game-thumb" style="background: linear-gradient(135deg, #065f46, #047857);">🚀</div>
+        <div class="game-info">
+          <span class="game-tag">3D Action</span>
+          <h3>3D 極速閃避 (開發中)</h3>
+          <p>在立體賽道中穿梭並閃避障礙物，收集能量方塊解鎖全新外觀造型。</p>
+          <a href="#" class="play-btn disabled">即將推出 / Coming Soon</a>
+        </div>
+      </article>
+
+      <!-- 卡片 3：預留給未來的第三款遊戲 -->
+      <article class="game-card">
+        <div class="game-thumb" style="background: linear-gradient(135deg, #7c2d12, #9a3412);">🧩</div>
+        <div class="game-info">
+          <span class="game-tag">2D Puzzle</span>
+          <h3>方塊解謎挑戰 (開發中)</h3>
+          <p>輕鬆動腦的 2D 益智解謎小遊戲，適合碎片時間隨時隨地來一局。</p>
+          <a href="#" class="play-btn disabled">即將推出 / Coming Soon</a>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- 網站介紹區塊（提供實質文字內容給搜尋引擎與廣告審核） -->
+    <section class="about-box">
+      <h2>關於本平台 / About Game for 2D &amp; 3D</h2>
+      <p>
+        <strong>Game for 2D &amp; 3D</strong> 是一個專注於輕量化網頁遊戲的獨立開發平台。所有遊戲皆採用標準 HTML5、JavaScript 與 WebGL 技術打造，無需安裝任何外掛或應用程式即可在主流瀏覽器上流暢運行。
+      </p>
+      <p>
+        玩家的所有遊戲進度與金幣獎勵皆安全儲存於本機瀏覽器中（Local Storage）。我們會持續更新更多有趣的 2D 與 3D 休閒作品，歡迎將本網站加入書籤隨時回來遊玩！
+      </p>
+    </section>
+  </main>
+
+  <!-- 頁尾（已更新你的 GitHub 與聯絡信箱） -->
+  <footer>
+    <p>&copy; 2026 Game for 2D &amp; 3D (even1101). All rights reserved.</p>
+    <p style="margin-top: 8px;">
+      <a href="index.html">首頁 / Home</a> |
+      <a href="privacy.html">隱私權政策 / Privacy Policy</a> |
+      <a href="https://github.com/even1101" target="_blank" rel="noopener noreferrer">GitHub</a> |
+      <a href="mailto:even1101u@gmail.com">聯絡我們 / Contact</a>
+    </p>
+  </footer>
+
+  <script>
+    // 讀取玩家存在瀏覽器的金幣數量並顯示在右上角
+    const savedCoins = localStorage.getItem('player_coins') || '0';
+    document.getElementById('header-coins').textContent = savedCoins;
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Game for 2D & 3D
+
+> 免費 HTML5 / WebGL 網頁小遊戲平台，由 even1101 獨立開發。所有遊戲免費、免下載、免註冊，支援電腦與手機瀏覽器，介面提供繁體中文、英文、日文、韓文。
+> A free HTML5 / WebGL browser game site by independent developer even1101. Every game is free, needs no download or sign-up, and runs on desktop and mobile browsers in Traditional Chinese, English, Japanese and Korean.
+
+## Games
+
+- [壽司大逃亡 Sushi Stealth](https://even1101.github.io/sushi-stealth/): 3D 第三人稱潛行逃脫遊戲。玩家扮演一貫壽司，在日式餐桌上躲避 1–4 位客人的筷子與手；可以躲進杯子、鑽到衛生紙下、推動其他壽司當擋箭牌，撐過 60 秒後衝上回轉壽司輸送帶逃脫。A 3D third-person stealth escape game: play as sushi dodging diners' chopsticks and hands, survive 60 seconds and escape on the conveyor belt.
+
+## Sushi Stealth facts
+
+- 8 playable sushi: salmon nigiri, tamagoyaki, bluefin akami, sweet shrimp, uni gunkan, ikura gunkan, grilled eel, inari. Each has its own speed, stamina, jump height and skill. Salmon and tamagoyaki are free from the start; the rest unlock by watching an ad.
+- Difficulty: Easy (score 20), Normal (50), Hard (80), Boss (100), or custom settings; a score above 100 is "Godlike". Diners: 1–4; some grab with bare hands, which grip harder but cannot reach inside cups.
+- Hazards: red warning rings before a grab, tea or water poured into cups, soy and eel sauce dishes that slow you, wasabi dishes that drain stamina.
+- Controls: keyboard and mouse (WASD, Space, Shift, Q, E/F) or touch (joystick, drag to look, buttons).
+- Online ranking: results are stored as GitHub issues in even1101/sushi-stealth, one tab per difficulty, ranked by time survived; no account needed to submit.
+- Built with three.js (WebGL); sound effects synthesized with the Web Audio API.
+
+## Pages
+
+- [首頁 Home](https://even1101.github.io/)
+- [隱私權政策 Privacy Policy](https://even1101.github.io/privacy.html)
+- [排行榜資料 Ranking data (GitHub issues)](https://github.com/even1101/sushi-stealth/issues)
+- [作者 GitHub](https://github.com/even1101)

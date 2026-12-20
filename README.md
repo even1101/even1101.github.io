@@ -11,7 +11,7 @@
 | `site/<遊戲>/` | 每款遊戲一個資料夾（`index.html`、`cover.jpg`、`cover.webp`、`icon.png`），網址就是 `/<遊戲>/` |
 | `site/images/` | 全站共用的圖示（網站的 favicon 和 apple-touch-icon） |
 | `scripts/build.mjs` | 建置 + 檢查（不需要安裝任何套件） |
-| `workers/sushi-relay/` | 排行榜上傳用的 Cloudflare Worker，由 Cloudflare 自動部署 |
+| `workers/game-relay/` | 排行榜上傳用的 Cloudflare Worker，由 Cloudflare 自動部署 |
 | `.github/workflows/deploy.yml` | 自動建置與發佈 |
 | `.devcontainer/` | VS Code 開發環境（Mac M1/M2/M3 與 Intel 都可用） |
 
@@ -31,10 +31,10 @@ npm run worker:dev  # 在本機跑排行榜 Worker（需要 .dev.vars 放 GITHUB
 
 ## 排行榜
 
-所有遊戲的成績都開在這個 repo 的 Issues，用標籤分開：`<slug>` 和 `<slug>:<難度>`（例如 `sushi-stealth:boss`）。標籤由 Worker 自動建立。新遊戲要排行榜時，在 `workers/sushi-relay/src/index.js` 的 `GAMES` 加一段。
+所有遊戲的成績都開在這個 repo 的 Issues，用標籤分開：`<slug>` 和 `<slug>:<難度>`（例如 `sushi-stealth:boss`）。標籤由 Worker 自動建立。新遊戲要排行榜時，在 `workers/game-relay/src/index.js` 的 `GAMES` 加一段。
 
 GITHUB_TOKEN 只放在 Cloudflare 的 Secret（本機開發放 `.dev.vars`），絕不寫進任何會 commit 的檔案。
 
 ## 換成自己的網域
 
-把 `games.json` 的 `site.url` 改成新網址，建置時會自動替換所有頁面、sitemap、robots.txt 裡的網址。另外要改：`workers/sushi-relay/wrangler.jsonc` 的 `ALLOW_ORIGIN`，以及 GitHub 的 Settings → Pages → Custom domain。
+把 `games.json` 的 `site.url` 改成新網址，建置時會自動替換所有頁面、sitemap、robots.txt 裡的網址。另外要改：`workers/game-relay/wrangler.jsonc` 的 `ALLOW_ORIGIN`，以及 GitHub 的 Settings → Pages → Custom domain。

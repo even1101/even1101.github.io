@@ -8,7 +8,7 @@
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs",
     "preview": "node scripts/serve.mjs",
-    "worker:dev": "cd workers/sushi-relay && wrangler dev",
-    "worker:deploy": "cd workers/sushi-relay && wrangler deploy"
+    "worker:dev": "cd workers/game-relay && wrangler dev",
+    "worker:deploy": "cd workers/game-relay && wrangler deploy"
   }
 }

@@ -4,7 +4,7 @@ FROM mcr.microsoft.com/devcontainers/javascript-node:6-24-bookworm
 
 # Tools used by this repo:
 #   gh        GitHub CLI (issues, Actions logs, Pages status)
-#   wrangler  Cloudflare Workers CLI (run / deploy workers/sushi-relay)
+#   wrangler  Cloudflare Workers CLI (run / deploy workers/game-relay)
 #   ffmpeg    encode voice clips and covers for games
 #   python3   quick scripts
 #   jq, curl  inspect the GitHub API and the Worker

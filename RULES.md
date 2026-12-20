@@ -97,7 +97,7 @@ even1101.github.io/
 
 1. 建立 `site/<slug>/`，放入 `index.html`、`cover.jpg`、`cover.webp`、`icon.png`。
 2. 在 `games.json` 的 `games` 加一段，照 sushi-stealth 那段複製後修改。
-3. 需要排行榜的話，在 `workers/sushi-relay/src/index.js` 的 `GAMES` 加一段。
+3. 需要排行榜的話，在 `workers/game-relay/src/index.js` 的 `GAMES` 加一段。
 4. 本機執行 `npm run check`（或直接 push，讓 GitHub 檢查）。
 5. push 到 `main`。到 Actions 分頁確認是綠色勾勾。
 6. 到 Search Console 的「網址審查」貼上新遊戲網址，按「要求建立索引」。
@@ -130,4 +130,4 @@ even1101.github.io/
 - `ads.txt` 和 `robots.txt` 必須在網站最上層，也就是 `site/` 裡。
 - `ads.txt` 內容：`google.com, pub-8400003832443533, DIRECT, f08c47fec0942fa0`
 - Search Console 的驗證檔放在 `site/`，永久保留。
-- 換成自己的網域時：改 `games.json` 的 `site.url`，網址會在建置時自動替換；另外要改 `workers/sushi-relay/wrangler.jsonc` 的 `ALLOW_ORIGIN`，以及 GitHub 的 Settings → Pages → Custom domain。
+- 換成自己的網域時：改 `games.json` 的 `site.url`，網址會在建置時自動替換；另外要改 `workers/game-relay/wrangler.jsonc` 的 `ALLOW_ORIGIN`，以及 GitHub 的 Settings → Pages → Custom domain。
